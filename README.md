@@ -1,70 +1,98 @@
-**Infrastructure as Code (IaC) with Terraform**
+# Terraform + Docker + Nginx + Git Branching Workflow
 
-## 🚀 Objective
-
-Provision a local Docker container using **Terraform**.
-
----
-
-## 🧰 Tools Used
-
-- Terraform
-- Docker
+## 📌 Project Overview
+This project demonstrates:
+- **Provisioning a local Docker container** running Nginx using **Terraform**.
+- Using **Git branching strategy** to manage multiple versions of the project.
+- Tagging versions in Git for release management.
 
 ---
 
-## 📁 Project Structure
+## 📂 Branch Structure
 
-terraform-docker-app/
+We are using three branches:
 
-├── main.tf
+| Branch Name        | Purpose | Project Content |
+|--------------------|---------|-----------------|
+| **main**           | Stable production-ready code. | Contains the final tested project that provisions an Nginx container via Terraform. |
+| **dev**            | Development environment for ongoing work. | Same core functionality as main but used for testing new changes before merging. |
+| **feature-add-index** | Experimental feature branch for adding a custom `index.html` page in the Nginx container. | Includes Terraform code + a mounted custom HTML file. |
 
-├── apply-log.txt
+---
 
-├── README.md
+## 🔍 Why We Use Branches
 
-## 📝 Steps Performed
+- **Isolation** → Work on new features without breaking production.
+- **Parallel Development** → Multiple developers can work on different tasks simultaneously.
+- **Safe Testing** → Test changes in `dev` or `feature` before merging into `main`.
 
-### 1. ✅ Wrote Terraform Configuration
+---
 
-File: `main.tf`
-- Pulled the official **nginx** Docker image.
-- Created a container named `nginx-container`.
-- Exposed container port `80` to host port `8081` (since `8080` is used by Jenkins).
+## 🆚 How Branch Projects Differ
 
-### 2. ✅ Terraform Commands Used
+- **main** → Only deploys a default Nginx container.
+- **dev** → Mirrors main but used for intermediate testing.
+- **feature-add-index** → Adds a mounted HTML file for custom homepage.
 
-terraform init            # Initialize the project
+> **Note:** In our current setup, `dev` and `feature-add-index` have similar Terraform structure, but `feature-add-index` contains additional files for the custom index page.
 
-terraform plan            # See execution plan
+---
 
-terraform apply           # Apply infrastructure changes
+## 🏷️ Why We Use Tags
 
-tee                       # log the output
+Tags are used to:
+- Mark **release versions** (e.g., `v1.0`).
+- Quickly roll back to a known working state.
+- Provide a reference for deployment without using a branch.
 
-terraform destroy         # Tear down the infrastructure
+---
 
-🌐 Access the Container
+## 📌 Example Tagging Commands
 
-**After applying the configuration, open your browser:**
+```bash
+# Create a tag
+git tag v1.0
 
+# Push tag to remote
+git push origin v1.0
+🛠️ How to Test Each Branch
+bash
+Copy
+Edit
+# Clone the repository
+git clone https://github.com/jaspreet237/terraform-docker-nginx-gitflow.git
+cd terraform-docker-nginx-gitflow
+
+# Switch to a branch
+git checkout main      # or dev / feature-add-index
+
+# Initialize Terraform
+terraform init
+
+# Plan and apply
+terraform plan
+terraform apply -auto-approve
+
+# Access Nginx
 http://localhost:8081
-You’ll see the nginx default welcome page.
+📜 Tasks Completed in This Project
+Created Git repository and connected it to GitHub.
 
-🧪 Verification
+Created multiple branches (main, dev, feature-add-index).
 
-To confirm the container is running:
+Implemented Terraform configuration to run Nginx in Docker.
 
-docker ps
+Tested all branches to verify they work independently.
 
-🗑️ Clean Up
+Added Git tags to mark release versions.
 
-To remove the container:
+Documented the project in Markdown for better understanding.
 
-terraform destroy -auto-approve
+📦 Tech Stack
+Terraform → Infrastructure as Code (IaC)
 
-✅ Screrenshots :
-<img width="1062" height="642" alt="image" src="https://github.com/user-attachments/assets/57bb154e-4a63-400f-937c-aaa044b2e7e6" />
+Docker → Containerized Nginx server
 
-<img width="971" height="323" alt="image" src="https://github.com/user-attachments/assets/d1772be8-3ff2-4dae-ad5b-98a2d2df8ed9" />
+Git → Version control
 
+GitHub → Remote repository hosting
